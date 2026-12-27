@@ -1,0 +1,349 @@
+/* Phone layout for Luna's image-led project preview. */
+:root{--mobile-gutter:20px}
+html{scroll-padding-top:88px}
+body.menu-open{position:fixed;left:0;right:0;width:100%;overflow:hidden;padding-right:var(--menu-scrollbar-width,0px)}
+/* Extend backgrounds to the edge; compensate only content for the removed scrollbar. */
+body.menu-open .header{position:fixed;inset:0 0 auto;padding-right:calc(var(--mobile-gutter) + var(--menu-scrollbar-width,0px));background:transparent;border-bottom-color:transparent;box-shadow:none}
+body.menu-open .header .wordmark-text,body.menu-open .menu-button{color:#fff8e9}
+body.menu-open .mobile-estimate{background:#dcccb8;color:#023326;border-color:#dcccb8;box-shadow:none}
+body.menu-open .header a:focus-visible,body.menu-open .menu-button:focus-visible{outline-color:#fff8e9}
+.mobile-menu>*{flex-shrink:0}
+.header{
+  position:sticky;
+  top:0;
+  z-index:30;
+  height:72px;
+  min-height:72px;
+  padding:8px var(--mobile-gutter);
+  gap:8px;
+  border-bottom:1px solid var(--line);
+}
+.header .wordmark img{width:clamp(112px,34vw,137px)}
+.header .header-cta{display:none}
+.mobile-estimate{
+  min-height:42px;
+  padding:10px 11px;
+  font-size:12px;
+  box-shadow:none;
+  white-space:nowrap;
+}
+.menu-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  width:auto;
+  min-width:56px;
+  min-height:48px;
+  height:48px;
+  padding:0 4px;
+  flex:none;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--green);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.07em;
+  line-height:1;
+  text-transform:uppercase;
+}
+.menu-button:hover{color:#365d4b}
+.menu-button .menu-icon{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:16px;flex:none}
+.menu-button .menu-icon>span{display:block;width:16px;height:2px;margin:0;border-radius:2px;background:currentColor}
+.menu-button-label{white-space:nowrap}
+.mobile-menu:not([hidden]){
+  position:fixed;
+  z-index:29;
+  inset:var(--mobile-menu-top,72px) 0 0;
+  height:calc(100vh - var(--mobile-menu-top,72px));
+  height:calc(100dvh - var(--mobile-menu-top,72px));
+  justify-content:safe center;
+  align-items:center;
+  text-align:center;
+  overflow-y:auto;
+  scrollbar-color:#789085 #133027;
+  overscroll-behavior:contain;
+  padding:28px var(--mobile-gutter) max(28px,env(safe-area-inset-bottom));
+  background:transparent;
+  box-shadow:none;
+}
+/* One continuous glass layer behind both navigation and header controls. */
+.mobile-menu:not([hidden])::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:rgba(19,48,39,.88);
+  -webkit-backdrop-filter:blur(18px) saturate(130%);
+  backdrop-filter:blur(18px) saturate(130%);
+}
+.mobile-menu>a:not(.button){width:min(100%,300px);justify-content:center;font-size:clamp(25px,7vw,32px);min-height:66px;padding:16px 0}
+.mobile-menu .button{width:min(100%,300px);margin-top:30px}
+.mobile-menu p{margin-top:22px;line-height:1.5}
+/* Keep menu keyboard focus on the label, never a frame around its wide tap row. */
+.mobile-menu>a:focus-visible{
+  outline:none;
+  text-decoration:underline;
+  text-decoration-color:currentColor;
+  text-decoration-thickness:3px;
+  text-underline-offset:.22em;
+}
+.menu-button:focus-visible{outline-color:currentColor}
+.button{max-width:100%}
+.section{padding:64px var(--mobile-gutter)}
+.section-heading{margin-bottom:30px}
+.section-heading h2{font-size:clamp(34px,9vw,42px);line-height:1.08}
+.section-heading>p,.section-heading>div:last-child:not(:first-child){margin-top:17px;font-size:15px;line-height:1.55}
+.sample-footnote{font-size:13px;line-height:1.55}
+
+/* Home: keep the strongest image and the main action together. */
+.hero{position:relative;display:block;isolation:isolate;min-height:570px}
+.hero-image{position:absolute;inset:0;z-index:0;width:100%;height:100%;min-height:0}
+.hero-image img{width:100%;height:100%;object-fit:cover;object-position:58% center}
+.hero-copy{
+  position:relative;
+  z-index:1;
+  display:flex;
+  justify-content:flex-end;
+  min-height:clamp(520px,78svh,650px);
+  padding:clamp(90px,16svh,130px) var(--mobile-gutter) 30px;
+  background:linear-gradient(180deg,rgba(0,29,20,.25) 0%,rgba(0,29,20,.22) 27%,rgba(0,29,20,.84) 64%,#062d22 100%);
+}
+.hero .eyebrow{font-size:10px;line-height:1.5;letter-spacing:.11em}
+.hero h1{font-size:clamp(41px,11vw,53px);line-height:1.01;max-width:460px;margin:16px 0 16px}
+.hero-description{display:block;max-width:380px;margin-bottom:23px;font-size:15px;line-height:1.5;color:#f0f2e9}
+.hero-actions{display:grid;width:100%;gap:9px;align-items:stretch}
+.hero .button{width:100%;min-height:54px;justify-content:center}
+.hero-secondary{justify-self:start;min-height:42px;color:white;font-size:14px}
+.hero-image figcaption{display:none}
+.service-area{padding:16px var(--mobile-gutter);gap:2px;background:#eee8de;font-size:12px;line-height:1.4}
+.service-area p:first-child{font-weight:700}
+
+/* Services on Home become clear, image-led entry points. */
+.services-home{padding-top:62px}
+.primary-services{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:transparent}
+.service-block,.service-block+.service-block{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:218px;
+  padding:18px 20px 17px;
+  overflow:hidden;
+  border:0;
+  border-radius:16px;
+  background-color:var(--green);
+  background-size:cover;
+  background-position:center;
+}
+.service-block:nth-child(2){background-image:linear-gradient(180deg,rgba(0,28,19,.30),rgba(0,28,19,.12) 35%,rgba(0,28,19,.75)),url('../assets/service-landscape-beds-mobile-v2.webp')}
+.service-block:nth-child(2):hover{background-image:linear-gradient(180deg,rgba(0,28,19,.30),rgba(0,28,19,.12) 35%,rgba(0,28,19,.75)),url('../assets/service-landscape-beds-mobile-v2.webp')}
+.service-number{font-size:19px;line-height:1}
+.service-image-note{display:block;position:absolute;top:21px;right:22px;color:#f1efe7;font-size:10px;line-height:1.2}
+.service-title-break{display:none}
+.service-block>div{margin-top:auto}
+.service-block h3{font-size:clamp(26px,7vw,30px);font-weight:600;line-height:1.04;letter-spacing:-.035em;margin:0 0 7px}
+.service-block p{max-width:none;margin:0;color:#eeeee6;font-size:14px;line-height:1.4}
+.service-block .text-link{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;margin-top:10px;padding:9px 0 0;border-top:1px solid rgba(255,255,255,.62);border-bottom:0;line-height:1.3;color:var(--stone)}
+.service-block .text-link>span{font-size:19px;line-height:1;flex-shrink:0}
+.services-home .support-services{padding:16px 0 0}
+.services-home .services-more>summary{min-height:49px;padding:0 16px}
+.more-services-grid{grid-template-columns:1fr;gap:8px;margin-top:10px}
+.more-services-grid .service-pruning-card{--more-mobile-image:url('../assets/service-pruning-property-care.webp');background-size:100% 100%,cover;background-position:center,center top;background-repeat:no-repeat}
+.more-services-grid .service-sod-card{--more-mobile-image:url('../assets/service-sod-irrigation.webp')}
+.more-services-grid .service-mulch-card{--more-mobile-image:url('../assets/service-mulch-plant-refresh.webp')}
+.more-services-grid .service-cleaning-card{--more-mobile-image:url('../assets/service-cleaning-sealing.webp')}
+.more-services-grid .service-cleanup-card{--more-mobile-image:url('../assets/service-property-cleanups.webp')}
+.more-services-grid .more-service-card{min-height:218px;padding:18px 20px 17px;border-radius:16px;background-image:linear-gradient(180deg,rgba(0,28,19,.30),rgba(0,28,19,.12) 35%,rgba(0,28,19,.75)),var(--more-mobile-image)}
+.more-services-grid .more-service-card:hover{background-color:var(--green);background-image:linear-gradient(180deg,rgba(0,28,19,.30),rgba(0,28,19,.12) 35%,rgba(0,28,19,.75)),var(--more-mobile-image)}
+.more-services-grid .more-service-card h3{font-size:clamp(26px,7vw,30px)}
+.more-services-grid .more-service-card p{max-width:none;color:#eeeee6;font-size:14px;line-height:1.4}
+.more-services-grid .more-service-card .text-link{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;margin-top:10px;padding:9px 0 0;border-top:1px solid rgba(255,255,255,.62);border-bottom:0;line-height:1.3;color:var(--stone)}
+.more-services-grid .more-service-card .text-link>span{font-size:19px;line-height:1;flex-shrink:0}
+.support-services>p:nth-child(2){margin:12px 0;font-size:13px;line-height:1.55}
+.support-services .text-link{white-space:normal}
+.selected-work .project-card{margin-bottom:36px}
+.home-projects .project-card:first-child img,.home-projects .project-card:not(:first-child) img{aspect-ratio:1.22}
+.project-card h3,.home-projects .project-card h3,.home-projects .project-card:not(:first-child) h3{align-items:flex-start;font-size:26px;line-height:1.12;gap:12px}
+.project-card-copy{padding-top:16px}
+.transformation-section{padding:63px var(--mobile-gutter)}
+.transform-copy h2{max-width:none;font-size:clamp(35px,9.5vw,43px)}
+.transform-copy>p:not(.eyebrow){font-size:15px;line-height:1.55}
+.comparison-images{aspect-ratio:1.06}
+.comparison-line span{width:44px;height:44px;font-size:23px}
+.comparison-controls{padding:16px}
+.comparison-controls button{font-size:13px;line-height:1.3}
+.about-teaser-photo{height:285px}
+.about-teaser-copy{padding:48px var(--mobile-gutter) 55px}
+.about-teaser-copy h2{font-size:39px}
+.estimate-band{padding:58px var(--mobile-gutter)}
+.estimate-band h2{font-size:clamp(40px,10vw,48px)}
+.estimate-band .button{width:100%}
+
+/* Work: readable filters and a large primary image on every project card. */
+.page-intro{padding:50px var(--mobile-gutter) 42px}
+.page-intro h1{font-size:clamp(42px,11vw,55px);line-height:1.03;margin-top:18px}
+.intro-bottom{margin-top:23px}
+.intro-bottom>p{font-size:15px;line-height:1.55}
+.portfolio-section{padding-top:25px}
+.filter-bar{margin-bottom:27px}
+.filters{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  margin-right:calc(-1 * var(--mobile-gutter));
+  padding:0 var(--mobile-gutter) 5px 0;
+  scroll-snap-type:x proximity;
+  scrollbar-width:none;
+}
+.filters::-webkit-scrollbar{display:none}
+.filter{flex:none;min-height:44px;padding:10px 16px;white-space:nowrap;scroll-snap-align:start}
+.result-count{margin-top:9px}
+.portfolio-grid .project-card{margin-bottom:42px}
+.portfolio-grid .project-card-images{position:relative;display:block;aspect-ratio:1.22;gap:0}
+.portfolio-grid .project-card-images img:first-child{width:100%;height:100%;object-fit:cover}
+.portfolio-grid .project-card-images img:nth-child(2){position:absolute;right:10px;bottom:10px;width:32%;height:31%;border:3px solid white;box-shadow:0 5px 16px rgba(0,0,0,.27)}
+.project-meta{font-size:12px;line-height:1.5}
+
+/* Services: full-width imagery with copy in a clean reading column. */
+.service-feature.section{padding:0 0 52px;gap:0}
+.service-feature-image{width:100%;height:auto;min-height:0;aspect-ratio:1.2}
+.service-feature-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.service-feature>div:last-child{padding:30px var(--mobile-gutter) 0}
+.service-feature h2{font-size:clamp(37px,10vw,45px);line-height:1.08;margin:15px 0 20px}
+.service-feature>div:last-child>p:not(.eyebrow){font-size:15px;line-height:1.6}
+.service-feature .plain-list{margin:23px 0}
+.service-feature .button{width:100%}
+.supporting-section{padding-top:62px}
+.support-grid article{padding:25px 0;margin:0;border-top:1px solid var(--line)}
+.support-grid h3{font-size:28px;margin:12px 0}
+.concept-services{padding-top:65px;padding-bottom:65px}
+.concept-service-card{margin-bottom:22px;overflow:hidden;border-radius:15px}
+.concept-service-card img{aspect-ratio:1.25}
+.concept-service-card>div{padding:18px 19px 22px}
+.concept-service-card h3{font-size:25px;line-height:1.1}
+.process-band{padding:60px var(--mobile-gutter)}
+.process-band>h2{font-size:clamp(35px,9vw,42px)}
+
+/* Individual projects: preserve image scale and remove cramped side layouts. */
+.project-intro{padding:22px var(--mobile-gutter) 28px}
+.project-title-row h1{font-size:clamp(39px,10.5vw,50px);line-height:1.05;margin:15px 0 17px}
+.project-subtitle{font-size:16px;line-height:1.5}
+.project-title-row .sample-label{margin-top:17px}
+.project-hero .image-open>img{aspect-ratio:1.08}
+.project-overview h2,.project-detail-section h2{font-size:clamp(34px,9vw,41px)}
+.project-overview .lead{font-size:17px;line-height:1.55}
+.project-gallery figure{margin:0 calc(-1 * var(--mobile-gutter))}
+.project-gallery .image-open img{aspect-ratio:1.15}
+.project-gallery figcaption{padding:0 var(--mobile-gutter)}
+.project-detail-section{padding:60px var(--mobile-gutter)}
+.project-detail-section .button{width:100%;margin-top:8px}
+.related-section{padding-top:60px}
+
+/* About and Estimate: shorter introductions and comfortable form targets. */
+.about-opening{flex-direction:column-reverse}
+.about-opening figure{height:290px}
+.about-opening>div{padding:44px var(--mobile-gutter) 50px}
+.about-opening h1{font-size:clamp(43px,11vw,53px);line-height:1.04;margin:18px 0 0}
+.about-story>div>p:not(.eyebrow){line-height:1.6}
+.local-section h2{font-size:clamp(36px,9vw,44px)}
+.area-panel{margin-top:29px}
+.estimate-intro{padding:24px var(--mobile-gutter) 36px}
+.estimate-intro h1{font-size:clamp(34px,9vw,40px);line-height:1.04;margin:10px 0 0}
+.estimate-intro>div:first-child>p:not(.eyebrow),.estimate-area{display:none}
+.form-panel{position:relative;z-index:1;margin-top:-14px;padding:27px var(--mobile-gutter) 52px;border-radius:18px 18px 0 0;background:#fff}
+.form-section{padding-bottom:28px}
+.form-section+.form-section{margin-top:29px}
+.form-section legend{font-size:20px;margin-bottom:20px}
+.form-section-intro{font-size:14px;line-height:1.5;margin:0 0 19px}
+.form-section .field{margin-bottom:21px}
+.field label{display:block;font-size:15px;line-height:1.4;margin-bottom:8px}
+.field label span{display:inline;margin-left:5px;font-size:12px;line-height:1.4}
+.field input,.field select,.field textarea{min-height:54px;padding:13px 14px;border-radius:9px;background:#fff;box-shadow:none;font-size:16px}
+.field textarea{min-height:104px}
+.field-hint{font-size:13px}
+.form-submit{width:100%;min-height:56px}
+.request-preview{border-radius:14px}
+
+/* Footer and narrow phones. */
+.footer{padding:46px var(--mobile-gutter) 28px}
+.footer-top{gap:30px;padding-bottom:34px}
+.footer .wordmark img{width:190px}
+.footer nav a{min-height:39px}
+
+@media(max-width:360px){
+  :root{--mobile-gutter:16px}
+  .header .wordmark img{width:112px}
+  .mobile-estimate{padding:9px 8px;font-size:11px}
+  .hero h1{font-size:38px}
+  .hero-copy{padding-top:118px}
+  .service-block,.service-block+.service-block{min-height:230px}
+  .project-title-row h1{font-size:38px}
+}
+
+/* Give compact phones room for complete labels and comfortable controls. */
+@media(max-width:400px){
+  .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin-right:0;padding:0;scroll-snap-type:none}
+  .filter{min-width:0;min-height:48px;white-space:normal;line-height:1.3;scroll-snap-align:none}
+  .comparison-controls>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .comparison-controls>div>span{display:none}
+  .comparison-controls button{width:100%;min-width:0;min-height:44px;white-space:normal;line-height:1.3}
+  .field label{display:block}
+  .field label span{display:inline;margin-left:5px;font-size:12px}
+}
+
+@media(max-width:360px){
+  .mobile-estimate{font-size:12px;padding:8px 9px;min-width:0}
+  .hero h1{font-size:clamp(35px,10.6vw,38px)}
+  .hero-copy{padding-top:90px}
+  .section-heading h2,.project-overview h2,.project-detail-section h2{font-size:32px}
+  .page-intro h1,.about-opening h1{font-size:36px}
+  .project-title-row h1,.estimate-intro h1{font-size:35px}
+  .service-feature h2,.estimate-band h2,.process-band>h2{font-size:34px}
+  .service-block,.service-block+.service-block{min-height:230px}
+  .footer-top{grid-template-columns:minmax(0,1fr);gap:25px}
+  .footer-top>div:first-child{grid-column:auto}
+  .footer nav a{min-height:44px}
+}
+
+@media(max-width:300px){
+  .mobile-estimate{display:none}
+}
+
+
+@media(max-width:360px){
+  :root{--mobile-gutter:14px}
+  .header{gap:5px}
+  .header .wordmark>span{font-size:32px}
+  .mobile-estimate{padding:9px 8px;font-size:11px}
+  .menu-button{min-width:56px;gap:6px;padding:0 2px}
+}
+
+.home-reviews{padding-top:64px;padding-bottom:64px}
+.home-reviews .section-heading{display:block;margin-bottom:28px}
+.home-reviews .section-heading>p{margin-top:15px}
+.home-review-layout{grid-template-columns:1fr;gap:12px}
+.home-review-stack{grid-template-rows:none;gap:12px}
+.home-review-feature{min-height:0;padding:28px 24px}
+.home-review-feature .home-review-quote{margin-top:32px;font-size:68px}
+.home-review-feature blockquote{margin:17px 0 32px;font-size:30px}
+.home-review-side{min-height:0;padding:22px}
+.home-review-side .home-review-quote{margin-top:23px;font-size:50px}
+.home-review-side blockquote{margin:13px 0 23px;font-size:22px}
+.home-review-topline{gap:9px}
+.home-review-category{font-size:10px;letter-spacing:.09em}
+.home-review-byline{font-size:12px}
+
+/* Preserve the approved wide before/after photo on phones. */
+.transformation-section.transformation-showcase{padding:18px 9px 18px}
+.transformation-showcase .transform-copy h2{font-size:9.8vw;line-height:.94;max-width:none;letter-spacing:-.035em}
+.transformation-showcase .transform-copy>p:not(.eyebrow){font-size:4.1vw;line-height:1.3;max-width:none}
+.transformation-showcase .comparison-images{aspect-ratio:1.92}
+.transformation-showcase .comparison-line span{width:44px;height:44px}
+
+/* Let mobile grid/flex content shrink to the actual page width. */
+main,.section,.section-heading,.project-title-row,.project-comparison,.transformation-shell{min-width:0;max-width:100%}
+.section>*:not(dialog),.section-heading>*,.project-title-row>*,.project-overview>*,.project-detail-section>*,.footer-top>*{min-width:0}
+.portfolio-grid,.home-projects,.related-grid,.more-services-grid,.support-service-grid{grid-template-columns:minmax(0,1fr)}
+.project-title-row h1,.project-subtitle,.project-card h3,.project-card p,.footer p{overflow-wrap:anywhere}
+.transformation-showcase .transform-copy h2{white-space:normal;text-wrap:balance}
+.transformation-track{width:100%;max-width:100%;margin-right:0;padding-right:0;min-width:0;overscroll-behavior-x:contain}
+html,body{overscroll-behavior-x:none}

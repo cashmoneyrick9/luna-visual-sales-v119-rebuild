@@ -1,0 +1,40 @@
+/* Precision rail. All interaction stays below the unobstructed photography. */
+.comparison[data-comparison] .comparison-images{cursor:default;touch-action:auto}
+.comparison-rail-panel{--rail-gold:#edc67c;--rail-surface:#091b0c;background:var(--rail-surface);color:#fff9ed;padding:26px clamp(16px,4vw,64px) 24px;margin-bottom:30px;text-align:center}
+.comparison-rail-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,3vw,38px);max-width:1100px;margin:auto}
+.comparison-rail-panel button{appearance:none;border:0;border-radius:0;background:transparent;color:inherit;font-family:Georgia,serif;font-weight:400;font-size:clamp(15px,2.3vw,27px);letter-spacing:.14em;text-transform:uppercase;min-height:44px;padding:8px 0;cursor:pointer}
+.comparison-rail-panel button[aria-pressed=true],.comparison-rail-panel button:hover{color:var(--rail-gold)}
+.comparison-rail-panel button:focus-visible{outline:2px solid var(--rail-gold);outline-offset:4px}
+.comparison-rail{position:relative;height:68px;min-width:0;--grip:64px}
+.comparison-rail::before{content:'';position:absolute;left:calc(var(--grip)/2);right:calc(var(--grip)/2);top:calc(50% - 1px);height:2px;background:var(--rail-gold)}
+.comparison[data-comparison] .comparison-rail .comparison-range{appearance:none;-webkit-appearance:none;position:absolute;inset:0;transform:none;margin:0;width:100%;height:100%;padding:0;border:0;opacity:1;z-index:5;background:transparent;pointer-events:auto;cursor:ew-resize;direction:rtl;touch-action:pan-y pinch-zoom}
+.comparison-rail .comparison-range::-webkit-slider-runnable-track{height:2px;background:transparent}
+.comparison-rail .comparison-range::-moz-range-track{height:2px;background:transparent}
+.comparison-rail .comparison-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:var(--grip);height:var(--grip);border:0;background:transparent;border-radius:50%;margin-top:calc(1px - var(--grip)/2)}
+.comparison-rail .comparison-range::-moz-range-thumb{width:var(--grip);height:var(--grip);border:0;background:transparent;border-radius:50%}
+.comparison[data-comparison] .comparison-rail .comparison-handle{left:calc(var(--grip)/2 + (100% - var(--grip))*var(--rail-position-number,.5));top:50%;width:var(--grip);height:var(--grip);background:var(--rail-surface);color:var(--rail-gold);border:2px solid var(--rail-gold);box-shadow:none;pointer-events:none;transition:none}
+.comparison[data-comparison] .comparison-rail .comparison-handle::before{display:none}
+.comparison[data-comparison] .comparison-rail .comparison-handle svg{width:75%;height:55%}
+.comparison[data-comparison] .comparison-rail .comparison-range:focus-visible+.comparison-handle{outline:2px solid #fff9ed;outline-offset:5px;box-shadow:none}
+.comparison-rail-panel .comparison-center{display:block;margin:3px auto 0;min-height:44px;color:var(--rail-gold)}
+.comparison[data-comparison] .comparison-rail-panel .comparison-hint{font-family:Georgia,serif;font-size:clamp(16px,2vw,23px);font-weight:400;color:#fff9ed;line-height:1.4;margin:0}
+@media(max-width:680px){.comparison-rail-panel{padding:18px 16px 20px;margin-bottom:26px}.comparison-rail{--grip:52px;height:58px}.comparison-rail-row{gap:10px}.comparison-rail-panel button{letter-spacing:.1em}.comparison-rail-panel .comparison-center{margin-top:2px}}
+@media(forced-colors:active){.comparison-rail-panel{--rail-gold:ButtonText;--rail-surface:Canvas;color:CanvasText}.comparison-rail::before{background:ButtonText}.comparison[data-comparison] .comparison-rail .comparison-handle{forced-color-adjust:none}}
+
+/* Approved homepage option 3: photo and controls form one compact component.
+   The cream gallery begins after the footer, with its own breathing room. */
+.home-cinematic .transformation-showcase .comparison-rail-panel{--rail-surface:#1c2b1a;display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:100%;margin:0;padding:8px var(--transformation-gutter) 14px;border:0;border-radius:0;box-shadow:none}
+.home-cinematic .transformation-showcase .comparison-rail-panel .comparison-center{grid-row:1;margin:0 auto;padding:0;min-height:44px;font-family:FreeSerif,Georgia,serif;font-weight:700;letter-spacing:0;font-size:clamp(17px,1.7vw,24px);line-height:1.2}
+.home-cinematic .transformation-showcase .comparison-rail-row{grid-row:2;width:min(100%,880px);gap:clamp(12px,3vw,32px)}
+.home-cinematic .transformation-showcase .comparison-rail-row>button{font-family:FreeSerif,Georgia,serif;font-weight:700;letter-spacing:0;font-size:clamp(17px,1.7vw,24px);line-height:1.2}
+.home-cinematic .transformation-showcase .comparison-rail{height:62px;--grip:58px}
+.home-cinematic .transformation-showcase .comparison-rail-panel .comparison-hint{grid-row:3;margin:4px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:clamp(14px,1.4vw,18px);line-height:1.4}
+.home-cinematic .transformation-showcase .transformation-projects{padding-top:32px;background:#fbf8ef}
+@media(max-width:680px){
+ .home-cinematic .transformation-showcase .comparison-rail-panel{padding:3px var(--transformation-gutter) 12px}
+ .home-cinematic .transformation-showcase .comparison-rail{height:52px;--grip:48px}
+ .home-cinematic .transformation-showcase .comparison-rail-row{gap:12px}
+ .home-cinematic .transformation-showcase .comparison-rail-panel .comparison-hint{margin-top:3px}
+ .home-cinematic .transformation-showcase .transformation-projects{padding-top:28px}
+}
+@media(forced-colors:active){.home-cinematic .transformation-showcase .comparison-rail-panel{--rail-surface:Canvas}.home-cinematic .transformation-showcase .transformation-projects{background:Canvas}}

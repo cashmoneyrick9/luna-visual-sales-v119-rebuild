@@ -1,0 +1,109 @@
+/* Approved option 1: a single cinematic picture, with its project tray inside. */
+.home-cinematic .project-viewer.transformation-showcase{--transformation-gutter:clamp(20px,4vw,58px);padding:0;background:#000;color:#fffaf1;container-type:inline-size}
+.home-cinematic .project-viewer .comparison{margin:0;border:0;border-radius:0;background:#000}
+.home-cinematic .project-viewer .comparison[data-comparison] .comparison-images{display:block;position:relative;isolation:isolate;min-height:0;height: min(850px,85vw);aspect-ratio:auto;border-radius:0;overflow:hidden;background:#000;--tray-height:220px;--viewer-fade-height:var(--luna-edge-fade-height)}
+.home-cinematic .project-viewer .comparison-before,.home-cinematic .project-viewer .comparison-after{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.home-cinematic .project-viewer .comparison-before{clip-path:inset(0 calc(100% - var(--reveal)) 0 0);z-index:1}
+.home-cinematic .project-viewer .comparison-after{clip-path:none;z-index:0}
+.home-cinematic .project-viewer .comparison-images img{width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.home-cinematic .project-viewer .comparison-before::before,.home-cinematic .project-viewer .comparison-before::after,.home-cinematic .project-viewer .comparison-after::before,.home-cinematic .project-viewer .comparison-after::after,.home-cinematic .project-viewer .comparison-images::after{display:none}
+.viewer-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 51%,rgba(0,0,0,.38) 69%,#060706 88%,#060706 100%)}
+/* One short shared neutral veil crosses both image halves. Its opaque 3px
+   edge meets the black image backing, guarding fractional zoom seams. */
+.viewer-shade::before{content:'';position:absolute;inset:0 0 auto;height:var(--luna-edge-fade-height);background:linear-gradient(180deg,var(--luna-edge-fade-stops));pointer-events:none}
+.viewer-heading{position:absolute;inset:24px 16px auto;z-index:4;text-align:center;pointer-events:none;color:#fffaf1}
+.viewer-heading p{font:12px/1.4 Arial,sans-serif;letter-spacing:.65em;margin:0 0 22px;padding-left:.65em}
+.home-cinematic .project-viewer .viewer-heading h2{font:400 clamp(36px,5.3vw,76px)/1.05 FreeSerif,Georgia,serif;letter-spacing:-.035em;margin:0;color:inherit;text-shadow:0 1px 9px #0005}
+.viewer-divider{position:absolute;left:var(--reveal);top:0;bottom:var(--tray-height);width:1px;transform:translateX(-50%);z-index:3;background:linear-gradient(180deg,transparent 3px,#fffaf1 var(--viewer-fade-height));pointer-events:none}
+.home-cinematic .project-viewer .comparison[data-comparison] .comparison-range{position:absolute;inset:0 0 var(--tray-height);width:100%;height:calc(100% - var(--tray-height));z-index:5;appearance:none;-webkit-appearance:none;opacity:0;margin:0;padding:0;transform:none;background:transparent;direction:ltr;pointer-events:auto;cursor:ew-resize;touch-action:pan-y pinch-zoom}
+.project-viewer .comparison-range::-webkit-slider-runnable-track{height:100%;background:transparent}
+.project-viewer .comparison-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:1px;height:100%;background:transparent;border:0}
+.project-viewer .comparison-range::-moz-range-thumb{width:1px;height:100%;background:transparent;border:0}
+.home-cinematic .project-viewer .comparison[data-comparison] .comparison-handle{position:absolute;z-index:4;left:var(--reveal);top:42%;width:44px;height:44px;transform:translate(-50%,-50%);border:0;border-radius:50%;background:#fffaf1;color:#171b16;box-shadow:0 2px 12px #0003;pointer-events:none;display:grid;place-items:center}
+.project-viewer .comparison-handle::before{display:none!important}.project-viewer .comparison-handle svg{width:29px;height:24px}
+.project-viewer .comparison-range:focus-visible~.comparison-handle{outline:3px solid #e6bc68;outline-offset:5px}
+.viewer-labels{position:absolute;inset:auto var(--transformation-gutter) calc(var(--tray-height) + 20px);height:44px;z-index:6;display:flex;justify-content:space-between;pointer-events:none}
+.home-cinematic .project-viewer .comparison[data-comparison] .compare-tag{position:static;inset:auto;display:block;min-width:65px;min-height:44px;padding:7px 12px;border:0;border-radius:3px;background:#0b0b0b8c;color:#fffaf1;font:16px/1.3 FreeSerif,Georgia,serif;pointer-events:auto;cursor:pointer}
+.home-cinematic .project-viewer .transformation-projects{position:absolute;inset:auto 0 0;z-index:7;height:var(--tray-height);padding:10px var(--transformation-gutter) 12px;background:transparent;box-sizing:border-box}
+.home-cinematic .project-viewer .transformation-projects h3{font:400 clamp(30px,3.8vw,54px)/1.12 FreeSerif,Georgia,serif;letter-spacing:-.025em;margin:0 0 17px;color:#fffaf1}
+.home-cinematic .project-viewer .transformation-track{display:flex;width:calc(100% + 8px);margin:0 -4px;padding:3px 4px 5px!important;gap:16px;scroll-padding:4px;max-width:none}
+.home-cinematic .project-viewer .transformation-card{flex:0 0 calc((100% - 48px)/4);min-width:0;padding:0;border:0;border-radius:3px;color:#fffaf1;background:transparent;text-align:center;touch-action:pan-x pan-y pinch-zoom}
+.home-cinematic .project-viewer .transformation-card .transformation-thumbnail{border-radius:3px;outline-offset:0;outline:1px solid transparent;margin:0;overflow:hidden}
+.home-cinematic .project-viewer .transformation-card img{display:block;width:100%;height:84px;aspect-ratio:auto;object-fit:cover;border-radius:3px}
+.home-cinematic .project-viewer .transformation-card>span:last-child{font:400 16px/1.3 FreeSerif,Georgia,serif;margin:8px 0 0}
+.home-cinematic .project-viewer .transformation-card[aria-pressed=true]{color:#edce8b}
+.home-cinematic .project-viewer .transformation-card[aria-pressed=true] .transformation-thumbnail{outline:2px solid #e6bc68;outline-offset:-1px}
+.project-viewer button:focus-visible{outline:2px solid #e6bc68;outline-offset:3px}
+.project-viewer .carousel-pause{position:absolute;right:14px;top:6px;margin:0;width:44px;color:#fffaf1;opacity:.65}
+.project-viewer .transformation-status[data-error=true]{position:absolute;inset:auto 16px 0;background:#101010;color:#fff;z-index:10;margin:0;padding:8px;font-size:14px}
+@media(min-width:1100px){.home-cinematic .project-viewer .transformation-projects{max-width:880px;left:50%;width:100%;transform:translateX(-50%)}.viewer-labels{left:6%;right:6%}}
+@media(max-width:680px){.home-cinematic .project-viewer .comparison[data-comparison] .comparison-images{height:auto;aspect-ratio:.64;--tray-height:150px}.viewer-heading{top:17px}.viewer-heading p{font-size:12px;margin-bottom:18px}.home-cinematic .project-viewer .viewer-heading h2{font-size:clamp(31px,7.6vw,51px)}.home-cinematic .project-viewer .transformation-projects{padding-top:6px;padding-bottom:10px}.home-cinematic .project-viewer .transformation-projects h3{font-size:clamp(27px,7vw,43px);margin-bottom:13px}.home-cinematic .project-viewer .transformation-track{gap:11px}.home-cinematic .project-viewer .transformation-card{flex-basis:calc((100% - 33px)/4)}.home-cinematic .project-viewer .transformation-card img{height:62px}.home-cinematic .project-viewer .transformation-card>span:last-child{font-size:14px;margin-top:7px}.viewer-labels{bottom:calc(var(--tray-height) + 14px)}.home-cinematic .project-viewer .comparison[data-comparison] .comparison-handle{width:38px;height:38px}.project-viewer .carousel-pause{right:9px;top:-1px}.viewer-divider{bottom:calc(var(--tray-height) + 15px)}}
+@media(max-width:360px){.home-cinematic .project-viewer .comparison[data-comparison] .comparison-images{--tray-height:143px}.home-cinematic .project-viewer .transformation-card img{height:53px}.home-cinematic .project-viewer .transformation-card>span:last-child{font-size:13px}}
+@media(forced-colors:active){.project-viewer .viewer-divider{background:CanvasText}.home-cinematic .project-viewer .comparison[data-comparison] .comparison-handle{background:Canvas;color:CanvasText;border:1px solid CanvasText}.home-cinematic .project-viewer .transformation-card[aria-pressed=true] .transformation-thumbnail{outline-color:Highlight}}
+
+/* Larger, readable project choices. Grow the tray downward into its own space,
+   preserving the image height and the existing amount of photo it overlaps. */
+.home-cinematic .project-viewer.transformation-showcase{--tray-extension:40px;padding-bottom:var(--tray-extension)}
+.home-cinematic .project-viewer .comparison,.home-cinematic .project-viewer .comparison[data-comparison] .comparison-images{overflow:visible}
+.home-cinematic .project-viewer .comparison-before,.home-cinematic .project-viewer .comparison-after{overflow:hidden}
+.home-cinematic .project-viewer .transformation-projects{bottom:calc(-1 * var(--tray-extension));height:calc(var(--tray-height) + var(--tray-extension));background:linear-gradient(to top,#000 0,#060706 var(--tray-extension),transparent var(--tray-extension))}
+.home-cinematic .project-viewer .transformation-card{flex:0 0 clamp(170px,21vw,210px)}
+.home-cinematic .project-viewer .transformation-card img{height:116px}
+.home-cinematic .project-viewer .transformation-card>span:last-child{font-size:18px;margin-top:9px}
+@media(max-width:680px){
+ .home-cinematic .project-viewer.transformation-showcase{--tray-extension:clamp(52px,10vw,68px)}
+ .home-cinematic .project-viewer .transformation-track{gap:14px}
+ .home-cinematic .project-viewer .transformation-card{flex-basis:clamp(132px,38vw,160px)}
+ .home-cinematic .project-viewer .transformation-card img{height:96px}
+ .home-cinematic .project-viewer .transformation-card>span:last-child{font-size:17px;margin-top:8px}
+}
+
+/* Rebalance existing black space around the selector row. Transfer the same
+   pixels from reviews' top padding, keeping the next heading and page height fixed. */
+.home-cinematic{--selector-row-offset:calc(66.8px - clamp(30px,3.8vw,54px)*.56)}
+.home-cinematic .project-viewer.transformation-showcase{padding-bottom:calc(var(--tray-extension) + var(--selector-row-offset))}
+.home-cinematic .project-viewer .transformation-track{position:relative;top:var(--selector-row-offset)}
+.home-cinematic .home-reviews{padding-top:calc(72px - var(--selector-row-offset))}
+@media(max-width:680px){
+ .home-cinematic{--selector-row-offset:24px}
+ .home-cinematic .home-reviews{padding-top:calc(40px - var(--selector-row-offset))}
+}
+
+/* The scrolling viewport reaches both section edges, even when the title/tray
+   is centered in its desktop max-width. Cards retain their size and spacing. */
+.home-cinematic .project-viewer .transformation-track{width:100cqw;box-sizing:border-box;max-width:none;margin-inline:calc((100% - 100cqw)/2);padding-inline:calc(var(--transformation-gutter) + 4px)!important}
+
+/* Anchor breathing room to the real end of the photo fade (88%), not the
+   title or tray box. Both sides of the complete card row get 24px solid black. */
+.home-cinematic .project-viewer.transformation-showcase{--viewer-image-height:min(850px,85vw);--selector-card-height:148.4px;--selector-title-height:calc(clamp(30px,3.8vw,54px)*1.12);--selector-title-spacing:30px;--selector-black-gap:24px;padding-bottom:calc(2 * var(--selector-black-gap) + var(--selector-card-height) - var(--viewer-image-height)*.12)}
+.home-cinematic .project-viewer .viewer-shade{background:linear-gradient(180deg,transparent 51%,rgba(0,0,0,.38) 69%,#000 88%,#000 100%)}
+.home-cinematic .project-viewer .transformation-projects{background:none}
+.home-cinematic .project-viewer .transformation-track{top:calc(var(--tray-height) - var(--viewer-image-height)*.12 + var(--selector-black-gap) - var(--selector-title-height) - var(--selector-title-spacing))}
+.home-cinematic .home-reviews{padding-top:0}
+@media(max-width:680px){.home-cinematic .project-viewer.transformation-showcase{--viewer-image-height:156.25cqw;--selector-card-height:126.1px;--selector-title-height:calc(clamp(27px,7vw,43px)*1.12);--selector-title-spacing:22px}}
+/* At wide-phone sizes, keep the scene title above the solid-black gap. */
+.home-cinematic .project-viewer .transformation-projects h3{transform:translateY(min(0px,calc(var(--tray-height) - var(--viewer-image-height)*.12 - var(--selector-title-height) - 10px)))}
+@media(max-width:680px){.home-cinematic .project-viewer .transformation-projects h3{transform:translateY(min(0px,calc(var(--tray-height) - var(--viewer-image-height)*.12 - var(--selector-title-height) - 6px)))}}
+
+/* Keep the photo free of labels: a compact control group sits in the black
+   area, then the same 24px breathing room leads into the project choices. */
+.home-cinematic .project-viewer.transformation-showcase{--viewer-control-height:72px;padding-bottom:calc(var(--viewer-control-height) + 2 * var(--selector-black-gap) + var(--selector-card-height) - var(--viewer-image-height)*.12)}
+.home-cinematic .project-viewer .viewer-controls{position:absolute;z-index:7;top:88%;left:var(--transformation-gutter);right:var(--transformation-gutter);height:var(--viewer-control-height);padding:8px 0 0;box-sizing:border-box;background:#000;color:#fffaf1;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.home-cinematic .project-viewer .viewer-controls h3{font:400 clamp(30px,3.4vw,46px)/1.12 FreeSerif,Georgia,serif;letter-spacing:-.025em;margin:0;color:inherit}
+.viewer-control-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.home-cinematic .project-viewer .viewer-controls .compare-tag{position:static;visibility:visible!important;min-height:44px;min-width:72px;padding:9px 14px;font:16px/1.3 FreeSerif,Georgia,serif;border:1px solid #ffffff45;border-radius:4px;background:transparent;color:#fffaf1;cursor:pointer}
+.home-cinematic .project-viewer .viewer-controls .compare-tag[aria-pressed=true]{border-color:#e6bc68;color:#edce8b;background:#ffffff0c}
+.home-cinematic .project-viewer .viewer-controls .carousel-pause{position:static;inset:auto;margin:0 0 0 4px;width:44px;height:44px;opacity:.8}
+.home-cinematic .project-viewer .transformation-track{top:calc(var(--tray-height) - var(--viewer-image-height)*.12 + var(--viewer-control-height) + var(--selector-black-gap) - 13px)}
+@media(max-width:680px){
+ .home-cinematic .project-viewer .viewer-controls{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding-top:6px}
+ .home-cinematic .project-viewer .viewer-controls h3{font-size:28px;line-height:1.12}
+ .home-cinematic .project-viewer .transformation-track{top:calc(var(--tray-height) - var(--viewer-image-height)*.12 + var(--viewer-control-height) + var(--selector-black-gap) - 9px)}
+}
+
+@media(max-width:680px){.home-cinematic .project-viewer.transformation-showcase{--viewer-control-height:90px}}
+
+/* The tray's transparent margin overlaps the action row on narrow screens.
+   Keep the carousel interactive without blocking the comparison buttons. */
+.home-cinematic .project-viewer .transformation-projects { pointer-events: none; }
+.home-cinematic .project-viewer .transformation-track { pointer-events: auto; }

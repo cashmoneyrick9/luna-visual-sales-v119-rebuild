@@ -1,0 +1,25 @@
+/* Every carousel is a continuous physical strip. Native touch keeps page scrolling. */
+.service-deck,.transformation-track,.reviews-track{scroll-snap-type:none!important;scroll-behavior:auto!important;touch-action:pan-x pan-y pinch-zoom;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;overflow-anchor:none;cursor:grab}
+.service-deck::-webkit-scrollbar,.transformation-track::-webkit-scrollbar,.reviews-track::-webkit-scrollbar{display:none}
+.service-deck>* , .transformation-track>*,.reviews-track>*{scroll-snap-align:none!important;scroll-snap-stop:normal!important}
+.service-deck{display:flex;gap:var(--service-gap);border-radius:0}
+.service-deck .service-slide{position:relative;inset:auto;flex:0 0 var(--service-card-width);width:var(--service-card-width);height:auto;visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:none;grid-area:auto}
+.service-slide-copy .service-estimate{margin-top:20px;max-width:420px;min-height:48px;font-size:16px}
+.carousel-pause{display:grid;place-items:center;width:44px;height:44px;min-height:44px;margin:2px auto 0;padding:0;border:0;background:transparent;color:inherit;opacity:.58;border-radius:50%;cursor:pointer}
+.carousel-pause::before{content:"";display:block;width:9px;height:11px;box-sizing:border-box;border-left:2px solid currentColor;border-right:2px solid currentColor}
+.carousel-pause[aria-pressed=true]::before{width:0;height:0;margin-left:2px;border:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid currentColor}
+.carousel-pause:hover{opacity:1;background:color-mix(in srgb,currentColor 6%,transparent)}
+.carousel-pause:focus-visible{opacity:1;outline:1px solid currentColor;outline-offset:-5px}
+.carousel-pause[hidden]{display:none}
+.is-dragging,.is-dragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+.transformation-track{margin-right:0!important;padding-right:4px!important}
+@media(max-width:680px){.service-slide-copy .service-estimate{padding:12px 8px;font-size:15px;margin-top:18px}.service-deck .service-slide{aspect-ratio:.63}}
+/* Extend only the WHAT WE DO scrolling viewport; retain the inset card geometry. */
+.service-showcase{container-type:inline-size}
+.service-showcase .service-deck{width:100cqw;margin-inline:calc((100% - 100cqw)/2);padding-inline:calc((100cqw - min(100cqw - 112px,1280px))/2);--service-card-width:calc(min(100cqw - 112px,1280px)*.82)}
+@media(max-width:999px){.service-showcase .service-deck{padding-inline:32px;--service-card-width:calc((100cqw - 64px)*.85)}}
+@media(max-width:680px){.service-showcase .service-deck{padding-inline:20px;--service-card-width:calc(100cqw - 80px)}}
+@media(max-width:360px){.service-showcase .service-deck{padding-inline:16px;--service-card-width:calc(100cqw - 76px)}}
+/* Let transformation thumbnails run to the screen edges without resizing them. */
+.home-cinematic .transformation-section.transformation-showcase{container-type:inline-size}
+.home-cinematic .transformation-showcase .transformation-track{width:100cqw;max-width:none;margin-inline:calc(-1 * var(--transformation-gutter));padding-left:calc(var(--transformation-gutter) + 4px);padding-right:calc(var(--transformation-gutter) + 4px)!important}

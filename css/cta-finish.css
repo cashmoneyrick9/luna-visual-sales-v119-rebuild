@@ -1,0 +1,56 @@
+/* Shared metallic CTA finish. Layout, hit targets and destinations stay with each component.
+   Hero gold is the approved reference and remains untouched in home-hero.css.
+   Navigation, disclosure, comparison and carousel controls are intentionally excluded. */
+:root{
+ --cta-green-metal:linear-gradient(115deg,#023326 0%,#15583f 18%,#28644b 30%,#083e2d 44%,#205c43 57%,#023326 76%,#15543c 100%);
+ --cta-green-light:linear-gradient(110deg,transparent 30%,rgba(169,223,177,.03) 38%,rgba(199,242,209,.09) 46%,rgba(220,255,225,.12) 49%,rgba(169,223,177,.07) 53%,transparent 62%);
+ --cta-gold-metal:linear-gradient(115deg,#b98a32 0%,#e8c66c 18%,#fff0b3 30%,#d3a446 44%,#f8de8c 57%,#bd8e34 76%,#e8c56b 100%);
+ --cta-gold-light:linear-gradient(110deg,transparent 30%,rgba(255,252,222,.15) 38%,rgba(255,252,222,.82) 46%,rgba(255,255,244,.95) 49%,rgba(255,248,206,.45) 53%,transparent 62%);
+}
+body .button:not(.hero-primary),
+body .mobile-estimate,
+body.menu-open .mobile-estimate,
+body .service-estimate,
+body .plan-cta-button,
+.home-cinematic .transformation-showcase .transformation-cta{--cta-metal:var(--cta-green-metal);--cta-light:var(--cta-green-light);--cta-ink:#fffaf1;--cta-edge:#56826a;--cta-highlight:rgba(210,241,213,.4);background:var(--cta-light),var(--cta-metal);background-size:260% 100%,100% 100%;background-repeat:no-repeat,no-repeat;background-position:170% 50%,0 50%;color:var(--cta-ink);border:1px solid var(--cta-edge);border-radius:12px;box-shadow:inset 0 1px 0 var(--cta-highlight),inset 0 -1px 0 rgba(0,20,10,.18),0 5px 18px rgba(0,0,0,.14);animation:luna-cta-glimmer 2.75s ease-in-out infinite;transition:filter .25s ease,box-shadow .25s ease;transform:none;touch-action:manipulation}
+body .button-stone:not(.hero-primary),
+body .service-estimate,
+body.menu-open .mobile-estimate{--cta-metal:var(--cta-gold-metal);--cta-light:var(--cta-gold-light);--cta-ink:#173020;--cta-edge:#dfc477;--cta-highlight:rgba(255,249,218,.75)}
+body .button:not(.hero-primary):hover,
+body .mobile-estimate:hover,
+body.menu-open .mobile-estimate:hover,
+body .service-estimate:hover,
+body .plan-cta-button:hover,
+.home-cinematic .transformation-showcase .transformation-cta:hover,
+body .button:not(.hero-primary):focus-visible,
+body .mobile-estimate:focus-visible,
+body.menu-open .mobile-estimate:focus-visible,
+body .service-estimate:focus-visible,
+body .plan-cta-button:focus-visible,
+.home-cinematic .transformation-showcase .transformation-cta:focus-visible{background:var(--cta-light),var(--cta-metal);background-size:260% 100%,100% 100%;background-repeat:no-repeat,no-repeat;filter:brightness(1.04);transform:none;box-shadow:inset 0 1px 0 var(--cta-highlight),inset 0 -1px 0 rgba(0,20,10,.18),0 6px 22px rgba(0,0,0,.2)}
+body .button:not(.hero-primary):active,
+body .mobile-estimate:active,
+body.menu-open .mobile-estimate:active,
+body .service-estimate:active,
+body .plan-cta-button:active,
+.home-cinematic .transformation-showcase .transformation-cta:active{filter:brightness(.97);transform:none;box-shadow:inset 0 1px 3px rgba(0,20,10,.2)}
+body .button:disabled,
+body .button:disabled:hover{animation:none;filter:none;transform:none;box-shadow:none;opacity:.55;cursor:not-allowed}
+@keyframes luna-cta-glimmer{0%,15%{background-position:170% 50%,0 50%}85%,100%{background-position:-70% 50%,0 50%}}
+@media(prefers-reduced-motion:reduce){body .button:not(.hero-primary),
+body .mobile-estimate,
+body.menu-open .mobile-estimate,
+body .service-estimate,
+body .plan-cta-button,
+.home-cinematic .transformation-showcase .transformation-cta{animation:none;transition:none;background-position:170% 50%,0 50%}
+}
+@media(forced-colors:active){body .button:not(.hero-primary),
+body .mobile-estimate,
+body.menu-open .mobile-estimate,
+body .service-estimate,
+body .plan-cta-button,
+.home-cinematic .transformation-showcase .transformation-cta{animation:none;background:ButtonFace;color:ButtonText;border:1px solid ButtonText;box-shadow:none}
+}
+
+/* Approved text-only actions: centered labels, unchanged metallic finishes. */
+.home-cinematic .hero-primary,.home-cinematic .transformation-cta,.home-cinematic .plan-cta-button{justify-content:center;text-align:center;gap:0}

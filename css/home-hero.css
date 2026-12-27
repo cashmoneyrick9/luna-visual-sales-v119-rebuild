@@ -1,0 +1,58 @@
+/* Both photographic edges share the same physical height and mirrored stops.
+   Height is 10% of the Possibilities image, capped at 72px. */
+.home-cinematic{--luna-edge-fade-height:min(72px,8.5vw);--luna-edge-fade-stops:#000 0px,#000 3px,rgba(0,0,0,.86) calc(var(--luna-edge-fade-height)*.17),rgba(0,0,0,.5) calc(var(--luna-edge-fade-height)*.42),rgba(0,0,0,.17) calc(var(--luna-edge-fade-height)*.7),rgba(0,0,0,0) var(--luna-edge-fade-height)}
+@media(max-width:680px){.home-cinematic{--luna-edge-fade-height:min(72px,15.625vw)}}
+/* Hero-only presentation. Every route uses the same shared header, wordmark and menu. */
+@font-face{font-family:Luna Light;src:url('../assets/luna-light.woff') format('woff');font-weight:200;font-style:normal;font-display:swap}
+.home-cinematic{--home-black:#000;--home-black-rgb:0,0,0;--hero-gutter:clamp(28px,6.6vw,106px)}
+.home-cinematic .cinematic-hero{position:relative;isolation:isolate;display:flex;flex-direction:row;align-items:flex-end;min-height:max(620px,calc(100svh - var(--site-header-height)));max-width:none;width:100%;margin:0;background:var(--home-black);color:#fff}
+.home-cinematic .hero-image{position:absolute;inset:0;z-index:-2;width:100%;height:100%;min-height:0;overflow:hidden}
+.home-cinematic .hero-image picture{display:block;width:100%;height:100%}
+.home-cinematic .hero-image img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.home-cinematic .cinematic-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,var(--luna-edge-fade-stops)),linear-gradient(180deg,rgba(var(--home-black-rgb),.4),rgba(var(--home-black-rgb),0) 24%),linear-gradient(90deg,rgba(var(--home-black-rgb),.52),rgba(var(--home-black-rgb),0) 64%),linear-gradient(0deg,rgba(var(--home-black-rgb),.83),rgba(var(--home-black-rgb),.25) 40%,rgba(var(--home-black-rgb),0) 69%)}
+.home-cinematic .hero-copy{width:100%;min-width:0;min-height:0;padding:100px var(--hero-gutter) 52px;background:none;justify-content:flex-end}
+.home-cinematic .hero h1{font-family:Luna Light,Arial,sans-serif;font-weight:200;font-size:clamp(76px,7.4vw,118px);letter-spacing:-.048em;line-height:.97;margin:0 0 24px;max-width:none}
+.home-cinematic .hero h1 span{display:block}
+.home-cinematic .hero-description{display:block;max-width:none;margin:0 0 30px;color:#fff;font-size:18px;font-weight:400;line-height:1.5;letter-spacing:.04em;text-wrap:pretty}
+.home-cinematic .hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:min(100%,420px)}
+.home-cinematic .hero-primary{width:100%;min-height:58px;justify-content:space-between;gap:24px;padding:15px 24px;border:1px solid #dfc477;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,249,218,.75),inset 0 -1px 0 rgba(112,78,17,.16),0 5px 18px rgba(0,0,0,.16);background:linear-gradient(110deg,transparent 30%,rgba(255,252,222,.15) 38%,rgba(255,252,222,.82) 46%,rgba(255,255,244,.95) 49%,rgba(255,248,206,.45) 53%,transparent 62%),linear-gradient(115deg,#b98a32 0%,#e8c66c 18%,#fff0b3 30%,#d3a446 44%,#f8de8c 57%,#bd8e34 76%,#e8c56b 100%);background-size:260% 100%,100% 100%;background-repeat:no-repeat,no-repeat;background-position:170% 50%,0 50%;animation:luna-gold-glimmer 2.75s ease-in-out infinite;color:#173020;transition:background-position .75s ease,box-shadow .25s ease;font-size:17px;font-weight:400;letter-spacing:.025em;text-align:left;transform:none}
+/* Metallic facets stay visible; one soft light pass repeats with a generous pause. */
+.home-cinematic .hero-primary:hover,.home-cinematic .hero-primary:focus-visible{filter:brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,249,218,.9),inset 0 -1px 0 rgba(112,78,17,.16),0 6px 22px rgba(0,0,0,.2);transform:none}
+.home-cinematic .hero-primary:active{filter:brightness(.97);box-shadow:inset 0 1px 3px rgba(112,78,17,.18)}
+@keyframes luna-gold-glimmer{0%,15%{background-position:170% 50%,0 50%}85%,100%{background-position:-70% 50%,0 50%}}
+@media(prefers-reduced-motion:reduce){.home-cinematic .hero-primary{animation:none;transition:none;background-position:170% 50%,0 50%}}
+@media(forced-colors:active){.home-cinematic .hero-primary{animation:none;background:ButtonFace;color:ButtonText;border:1px solid ButtonText;box-shadow:none}}
+.home-cinematic .hero-primary svg{width:27px;height:23px;flex:none}
+.home-cinematic .hero-secondary{min-height:44px;padding:7px 0 3px;line-height:1.4;color:#fff;font-size:17px;font-weight:400;letter-spacing:.05em;border-bottom:1px solid currentColor}
+.home-cinematic .hero-secondary:hover{border-bottom-width:1px;opacity:.8}
+.home-cinematic .hero a:focus-visible{outline:2px solid #fff;outline-offset:7px}
+@media(min-width:681px) and (max-width:900px){
+ .home-cinematic .hero h1{font-size:80px}
+}
+@media(max-width:680px){
+ .home-cinematic{--hero-gutter:6.6vw}
+ .home-cinematic .cinematic-hero{min-height:calc(100vh - var(--site-header-height));min-height:calc(100svh - var(--site-header-height))}
+ .home-cinematic .hero-image img{object-position:50% 50%}
+ .home-cinematic .cinematic-hero::after{background:linear-gradient(0deg,var(--luna-edge-fade-stops)),linear-gradient(180deg,rgba(var(--home-black-rgb),.3),rgba(var(--home-black-rgb),0) 18%),linear-gradient(0deg,rgba(var(--home-black-rgb),.77) 0%,rgba(var(--home-black-rgb),.68) 13%,rgba(var(--home-black-rgb),.28) 33%,rgba(var(--home-black-rgb),0) 52%)}
+ .home-cinematic .hero-copy{padding:80px var(--hero-gutter) max(22px,env(safe-area-inset-bottom))}
+ .home-cinematic .hero h1{font-size:clamp(43px,13.35vw,91px);line-height:.97;letter-spacing:-.045em;margin:0 0 15px}
+ .home-cinematic .hero-description{font-size:clamp(16px,3.65vw,22px);line-height:1.4;letter-spacing:.06em;margin:0 0 16px;max-width:none}
+ .home-cinematic .hero-actions{display:flex;align-items:stretch;gap:9px;width:100%;max-width:none}
+ .home-cinematic .hero-primary{min-height:44px;padding:13px 19px;font-size:clamp(16px,3.9vw,22px);line-height:1.2;justify-content:space-between}
+ .home-cinematic .hero-primary svg{width:24px;height:21px}
+ .home-cinematic .hero-secondary{align-self:flex-start;min-height:36px;font-size:clamp(16px,3.7vw,21px);letter-spacing:.07em;padding:7px 0 2px}
+}
+/* Short phones retain readable type and every action in the opening viewport.
+   The hero may grow naturally for enlarged text, rather than clipping content. */
+@media(max-width:680px) and (max-height:700px){
+ .home-cinematic .hero-copy{padding-top:32px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+ .home-cinematic .hero h1{font-size:clamp(40px,11.8vw,72px);margin-bottom:12px}
+ .home-cinematic .hero-description{margin-bottom:12px;letter-spacing:.035em}
+ .home-cinematic .hero-actions{gap:6px}
+}
+@media(max-width:680px) and (max-height:500px){
+ .home-cinematic .hero h1{font-size:clamp(36px,8vw,48px);line-height:1;margin-bottom:10px}
+ .home-cinematic .hero h1 span{display:inline}
+ .home-cinematic .hero h1 span+span::before{content:" "}
+ .home-cinematic .hero-description{font-size:16px;margin-bottom:10px}
+}
